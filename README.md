@@ -14,6 +14,63 @@ Convection and radiation boundary conditions were applied, with an ambient tempe
 
 ![Geometry and Boundary Conditions](figures/bcs.png)
 
+### Heat Source Model
+
+A **Goldak double-ellipsoidal heat source** was used to represent the distributed heat input during welding. The heat source consists of two separate ellipsoids, one representing the front portion and the other representing the rear portion of the weld pool.
+
+<img src="figures/goldak.png" alt="Goldak heat source" width="50%">
+(Source: Draganov et al., 2024 )
+
+The volumetric heat generation rate is defined separately for the front and rear ellipsoids as:
+
+**Front ellipsoid:**
+
+$$
+q_f(x,y,z,t) =
+\frac{6\sqrt{3} f_f Q}
+{a b c_f \pi \sqrt{\pi}}
+\exp\left[
+-3\left(
+\frac{x^2}{a^2}
++\frac{y^2}{b^2}
++\frac{z^2}{c_f^2}
+\right)
+\right]
+$$
+
+**Rear ellipsoid:**
+
+$$
+q_r(x,y,z,t) =
+\frac{6\sqrt{3} f_r Q}
+{a b c_r \pi \sqrt{\pi}}
+\exp\left[
+-3\left(
+\frac{x^2}{a^2}
++\frac{y^2}{b^2}
++\frac{z^2}{c_r^2}
+\right)
+\right]
+$$
+
+where:
+
+- $Q = \eta V I$ is the net welding power.
+- $\eta$ is the welding efficiency.
+- $V$ is the welding voltage.
+- $I$ is the welding current.
+- $a$ and $b$ are the semi-axes defining the heat source width and depth.
+- $c_f$ and $c_r$ are the front and rear semi-axes along the welding direction.
+- $f_f$ and $f_r$ are the front and rear heat distribution factors, respectively.
+
+The heat distribution factors satisfy:
+
+$$
+f_f + f_r = 2
+$$
+
+The heat source position is updated with time according to the prescribed welding speed
+
 ### Element Sets
 
 An element set was created in the weld region to account for progressive element activation during the welding process.
@@ -50,3 +107,7 @@ abaqus job=thermal input=thermal.inp user=subroutines.for
 - Compatible Fortran compiler configured with Abaqus
 
 ---
+
+## References
+
+1. Draganov, I., Vitliemov, V., Angelov, Y., Mileva, S., Ferdinandov, N., Gospodinov, D., & Radev, R. (2024). Multi-Criteria Calibration of a Thermo-Mechanical Model of Steel Plate Welding in Vacuum. Journal of Manufacturing and Materials Processing, 8(5), 225.

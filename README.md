@@ -10,7 +10,8 @@ The simulation consists of a three-dimensional stainless steel plate with approp
 
 A stainless steel plate with dimensions of **100 mm × 50 mm × 6 mm** was considered. Due to geometric symmetry, only half of the plate width was modeled.
 
-Convective coefficient of $25~W/m^2K$ and radiation emissivity of $0.49$ were applied, with an ambient temperature of **25 °C**.
+Convective coefficient of $25~W/m^2K$ and radiation emissivity of $0.49$ were applied, with an ambient temperature of **25 °C**. The Stefan–Boltzmann constant ($\sigma$) was considered to be $5.67 \times 10^{-8}~W/m^2K^4$.
+
 
 ![Geometry and Boundary Conditions](figures/bcs.png)
 

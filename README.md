@@ -10,7 +10,7 @@ The simulation consists of a three-dimensional stainless steel plate with approp
 
 A stainless steel plate with dimensions of **100 mm × 50 mm × 6 mm** was considered. Due to geometric symmetry, only half of the plate width was modeled.
 
-Convection and radiation boundary conditions were applied, with an ambient temperature of **25 °C**.
+Convective coefficient of $25~W/m^2K$ and radiation emissivity of $0.49$ were applied, with an ambient temperature of **25 °C**.
 
 ![Geometry and Boundary Conditions](figures/bcs.png)
 
@@ -69,7 +69,20 @@ $$
 f_f + f_r = 2
 $$
 
-The heat source position is updated with time according to the prescribed welding speed
+The heat source position is updated with time according to the prescribed welding speed.
+
+The welding parameters and Goldak heat source dimensions used in the simulation are listed below.
+
+| Parameter | Value | Unit |
+| :--- | ---: | ---: |
+| $V$ | 10 | V |
+| $I$ | 70 | A |
+| $\eta$ | 0.8 | – |
+| $S$ | 2.5 | mm/s |
+| $a$ | 2 | mm |
+| $b$ | 5 | mm |
+| $c_f$ | 3 | mm |
+| $c_r$ | 8 | mm |
 
 ### Element Sets
 

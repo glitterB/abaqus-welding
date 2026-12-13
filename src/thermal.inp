@@ -12555,6 +12555,15 @@ _PickedSet6, 25.
 *Dflux
 _PickedSet5, BFNU, 1.
 ** 
+** INTERACTIONS
+** 
+** Interaction: Convection
+*Sfilm
+Surf-1, F, 25., 2.5e-05
+** Interaction: Radiation
+*Sradiate
+Surf-1, R, 25., 0.49
+** 
 ** OUTPUT REQUESTS
 ** 
 *Restart, write, frequency=0
@@ -12576,15 +12585,6 @@ _PickedSet5, BFNU, 1.
 ** 
 ** Name: HeatFlux   Type: Body heat flux
 *Dflux, op=NEW
-** 
-** INTERACTIONS
-** 
-** Interaction: Convection
-*Sfilm
-Surf-1, F, 25., 2.5e-05
-** Interaction: Radiation
-*Sradiate
-Surf-1, R, 25., 0.49
 ** 
 ** OUTPUT REQUESTS
 ** 
